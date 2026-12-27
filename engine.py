@@ -3,7 +3,7 @@
 import struct, hashlib, os, tempfile, sys
 from pathlib import Path
 import ndspy.rom, ndspy._common
-import story
+import story, mixer
 import resources as res
 import sound_registry, silence_text_bleeps as bleeps
 from voice_audio import validate_se
@@ -198,6 +198,9 @@ def run(
     log=print,
     alltest=False,
     mixed=False,
+    voice_level=150,
+    music_level=100,
+    sfx_level=100,
 ):
     rom = Path(rom)
     out = Path(out)
@@ -205,6 +208,9 @@ def run(
         raise ValueError("Select a NEW .nds file / 输出必须是不存在的 .nds 文件")
     if lang not in ("en", "jp") or chart not in ("zh", "en", "off"):
         raise ValueError("Invalid option")
+    levels = (voice_level, music_level, sfx_level)
+    if voice_level not in range(0, 151, 10) or any(v not in range(0, 101, 10) for v in levels[1:]):
+        raise ValueError("Voice must be 0..150, music and SFX 0..100 in steps of 10")
     log("Checking NDS / 检查镜像")
     r, mapping = read_rom(rom)
     jp = r.idCode == b"BSKJ"
@@ -222,7 +228,7 @@ def run(
         if chart == "off":
             raise ValueError("AllTest requires flowchart / 请启用流程图")
         log(
-            "AllTest • Development only. Collectibles may break. Use separate saves. / 仅建议开发使用，收集物可能异常，请使用独立存档。"
+            "AllTest - Development only. Collectibles may break. Use separate saves. / 仅建议开发使用，收集物可能异常，请使用独立存档。"
         )
     if mixed and faces:
         raise ValueError("Choose only one portrait mode")
@@ -280,12 +286,13 @@ def run(
         nodes = res.meta("ui")["nodes"]
         for stage in sorted(story.transform(r, "start", nodes)):
             story.transform(r, stage, nodes)
+    mixer.install(r, levels, chart != "off")
     limit = 0x1A000 if jp else 0x1D000
     for path in mapping:
         if len(r.getFileByName(path)) > limit:
             raise ValueError("Script exceeds runtime capacity / 脚本过大 " + path)
     if voice:
-        start = install(r, res.packs(Path(voice), lang))
+        start = install(r, res.boost_pack(res.packs(Path(voice), lang)))
     else:
         start = install(
             r,

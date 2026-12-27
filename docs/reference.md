@@ -22,8 +22,8 @@ python patcher.py --rom game.nds --voice my.nvpack --lang jp --chart zh --out ch
 
 CLI portraits / 命令行头像选项 • --mixed (NDS + PC Junpei / 仅淳平用 PC), --faces (all PC / 全 PC), neither (numbers / 默认数字)。Use --chart off, en or zh. If needed use --font with a compatible local font file. Defaults are Consolas and SimSun on Windows. Windows 默认使用 Consolas 和宋体，缺少字体时可用 --font 指定合适字体。
 
-The four .arm files are compiled menu code and layout data. To rebuild them, put Zig 0.13.0 on PATH and run native/rebuild.ps1. The JSON files hold mapping data, IDs, hashes and menu text. Portrait keys identify textures in your own archive. No portrait pixels are included. See [NOTICE.txt](../NOTICE.txt) and [LICENSE](../LICENSE) for credits.
+The five .arm files contain compiled flowchart and mixer code and layout data. To rebuild them, put Zig 0.13.0 on PATH and run native/rebuild.ps1. The JSON files hold mapping data, IDs, hashes and menu text. Portrait keys identify textures in your own archive. No portrait pixels are included. See [NOTICE.txt](../NOTICE.txt) and [LICENSE](../LICENSE) for credits.
 
-四个 .arm 文件为菜单程序及布局，可用 Zig 0.13.0 和 native/rebuild.ps1 重建。JSON 只保存映射、标识、校验值和界面文字。头像索引用于在玩家的 PC 资源中定位图片，不含头像图像。
+五个 .arm 文件为流程图、调音菜单程序及布局，可用 Zig 0.13.0 和 native/rebuild.ps1 重建。JSON 只保存映射、标识、校验值和界面文字。头像索引用于在玩家的 PC 资源中定位图片，不含头像图像。
 
 For development only, add `--alltest` with `--chart en` or `--chart zh`. Use a fresh save. 全开测试请使用独立存档。

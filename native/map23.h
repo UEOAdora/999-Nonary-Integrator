@@ -9,7 +9,7 @@ static volatile H* find(int k){
 static void capture(int n,int load){
  if(!tagged()){
   if(load)return;
-  for(int j=0;j<500;j++)if(HIST(j))return;
+  for(int j=0;j<500;j++)if((j<469||j>=475)&&HIST(j))return;
   put(0,70);put(1,57);put(2,57);put(3,2);
  }
  int h=4+(n>>3),bit=1<<(n&7);

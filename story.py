@@ -113,7 +113,7 @@ def build(orig, targets, parsed=None):
                 idx(b":" + s.encode()),
                 0,
             )
-            + (b"\r\xf0" + lef(260096) + b"\r\xf0\0" if play else b"")
+            + (b"\r\xf0" + lef(256 * 2048) + b"\r\xf0\0" if play else b"")
             + b"\x24\x27"
         )
 

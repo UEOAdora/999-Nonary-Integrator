@@ -8,7 +8,7 @@ import argparse, sys, queue, threading, os
 from pathlib import Path
 import engine, resources as res
 
-DEV_WARNING = "AllTest • Development only. All nodes and spoilers visible. Collectibles, files and route flags may be wrong. Use a separate save.\nAllTest 仅建议开发使用。全节点开放，含剧透。收集品、文件和剧情标记可能缺失或异常，请使用独立存档。"
+DEV_WARNING = "AllTest - Development only. All nodes and spoilers visible. Collectibles, files and route flags may be wrong. Use a separate save.\nAllTest 仅建议开发使用。全节点开放，含剧透。收集品、文件和剧情标记可能缺失或异常，请使用独立存档。"
 
 
 def gui():
@@ -16,7 +16,7 @@ def gui():
     from tkinter import ttk, filedialog as dialog, messagebox
 
     root = tk.Tk()
-    root.title("999  |  Nonary Integrator  0.26")
+    root.title("999  |  Nonary Integrator  0.28 beta")
     root.minsize(860, 495)
     pane = ttk.Frame(root, padding=20)
     pane.pack(fill="both", expand=True)
@@ -104,10 +104,25 @@ def gui():
     )
     facebtn.current(0)
     facebtn.grid(row=8, column=1, sticky="w", padx=10, pady=5)
+    audio_panel = ttk.Frame(pane)
+    audio_panel.grid(row=6, column=0, columnspan=2, sticky="w", pady=6)
+
+    def level(label, default, maximum=100):
+        ttk.Label(audio_panel, text=label).pack(side="left")
+        t = ttk.Combobox(
+            audio_panel, state="readonly", values=list(range(0, maximum + 1, 10)), width=4
+        )
+        t.set(str(default))
+        t.pack(side="left", padx=(5, 14))
+        return t
+
+    voice_level = level("Voice / 人声", 150, 150)
+    music_level = level("Music / 配乐", 100)
+    sfx_level = level("SFX / 音效", 100)
     dev = tk.BooleanVar(value=False)
     devbtn = ttk.Checkbutton(
         pane,
-        text="AllTest • Development only / 全开仅建议开发使用，收集品可能异常",
+        text="AllTest - Development only / 全开仅建议开发使用，收集品可能异常",
         variable=dev,
         state="disabled",
     )
@@ -168,6 +183,9 @@ def gui():
             messagebox.showerror("999", "Select PC folder / 请选择 PC 游戏目录")
             return
         opt.update(
+            voice_level=int(voice_level.get()),
+            music_level=int(music_level.get()),
+            sfx_level=int(sfx_level.get()),
             lang=("jp", "en")[voice.current()],
             chart=("off", "en", "zh")[chart.current()],
             alltest=dev.get() and chart.current() != 0,
@@ -240,6 +258,14 @@ def main():
         "--mixed", action="store_true", help="NDS portraits plus PC Junpei"
     )
     p.add_argument("--alltest", action="store_true", help=DEV_WARNING)
+    for name, default in (("voice", 150), ("music", 100), ("sfx", 100)):
+        p.add_argument(
+            "--" + name + "-level",
+            type=int,
+            choices=range(0, 151 if name == "voice" else 101, 10),
+            default=default,
+            help=f"Initial {name} mix (default {default})",
+        )
     args = p.parse_args()
     if args.alltest and args.chart == "off":
         p.error("--alltest requires --chart en or --chart zh")

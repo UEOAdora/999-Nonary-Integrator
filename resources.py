@@ -167,6 +167,16 @@ def heads(pc, index, rom, mixed):
             yield texture(pc, index, key, digest)
 
 
+def boost_voice(pcm):
+    """Add 3.52 dB before ADPCM encoding, with a soft knee for loud peaks."""
+    x = np.asarray(pcm, dtype=np.float64) * 1.5
+    high = np.abs(x) > 24576
+    x[high] = np.sign(x[high]) * (
+        24576 + 6400 * np.tanh((np.abs(x[high]) - 24576) / 6400)
+    )
+    return np.rint(x).astype(np.int16)
+
+
 def encode_chunk(args):
     path, lang, template, first, records = args
     silence = np.zeros(round(bank.SAMPLE_RATE * 0.065), dtype=np.int16)
@@ -175,7 +185,7 @@ def encode_chunk(args):
         for i, (row, parts) in enumerate(records, first):
             pcm, _ = bank.compose_voice_pcm(pc, row, lang, parts, silence)
             results.append(
-                bank.build_se(template, pcm, bank.SAMPLE_RATE, IDS[i], f"SE_V{i:04d}")
+                bank.build_se(template, boost_voice(pcm), bank.SAMPLE_RATE, IDS[i], f"SE_V{i:04d}")
             )
     return results
 
@@ -198,6 +208,21 @@ def pcm_bank(path, index, lang, template, log):
             done += len(block)
             log(f"{lang.upper()} voices / 语音 {done} / {len(records)}")
             yield from block
+
+
+def boost_pack(stream):
+    """Apply the same gain to legacy pre-encoded packs without changing timing."""
+    import voice_audio as va
+
+    for i, data in enumerate(stream):
+        info = va.validate_se(data, f"SE_V{i:04d}", IDS[i])
+        start = info.pcmd_offset + va.CHUNK_HEADER_SIZE
+        end = start + info.pcmd_size
+        samples = va.decode_nds_ima(data[start:end])
+        encoded = va.encode_ima_adpcm(boost_voice(samples))
+        if len(encoded) != info.pcmd_size:
+            raise ValueError("Voice sample length changed")
+        yield data[:start] + encoded + data[end:]
 
 
 def packs(p, lang):

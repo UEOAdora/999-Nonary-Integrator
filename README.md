@@ -6,6 +6,10 @@ Add Japanese or English voice acting from your PC copy of *Nine Hours, Nine Pers
 
 **First playthrough? Choose Voice only.** The flowchart is experimental. AllTest is for development and exposes spoilers. Back up your saves before playing.
 
+[v0.28 Bugfix notes](CHANGELOG.md) · New saves default to 150 voice, 100 music and 100 SFX.
+
+**In-game audio**　In either mode, open the story menu with the D-pad and press SELECT. Use up/down to choose voice, music or SFX and left/right to adjust in steps of 10. Press A to apply or B to cancel. Save in-game to keep your settings. Voice goes up to 150, music and SFX to 100. Existing saves retain their levels. Voice gain is applied before encoding with soft limiting for loud peaks.
+
 | Voice only · new save | Flowchart · new game | AllTest · unrestricted |
 |:---:|:---:|:---:|
 | ![Saving a new game with Voice only](docs/screenshots/en/voice-only.png) | ![Only the prologue is available on a new game](docs/screenshots/en/fresh-chart.png) | ![English chart with all nodes available](docs/screenshots/en/alltest-chart.png) |
@@ -38,7 +42,7 @@ In a flowchart build, choose **Start / New Game** at the title screen. **Continu
 
 The chart remembers selected story flags. It cannot restore every inventory item, file or route condition. Old read markers and endings may appear without a selectable checkpoint. Saving after a jump can overwrite your previous progress.
 
-### Standard flowchart · v0.26
+### Standard flowchart
 
 | New game | Confirm the prologue | After confirming |
 |:---:|:---:|:---:|
