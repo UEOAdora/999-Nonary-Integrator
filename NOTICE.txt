@@ -1,0 +1,26 @@
+Nonary Integrator 0.26  |  Unofficial fan tool  /  非官方同人工具
+
+AllTest • Development only. All nodes and spoilers visible. Collectibles, files and route flags may be wrong. Use a separate save.
+AllTest 仅建议开发使用。全节点开放，含剧透。收集品、文件和剧情标记可能缺失或异常，请使用独立存档。
+
+This project is independent of the game's creators, publishers, platform owners and fan translation teams. No endorsement is implied. Game titles and marks identify compatible software. All rights to the games, dialogue, translations, voice performances, artwork, fonts and trademarks remain with their respective rights holders. The software license covers tool code only. It grants no rights to game content.
+
+Use only copies, resources and fonts you are entitled to use and modify. Check applicable law and license terms. No ROM, translation patch, voice recording, portrait, game archive, font or save is included. Do not upload inputs, extracted resources, saves or generated ROMs with the project. Share the clean tool package only. Game processing is local. Initial dependency installation uses the network.
+
+Back up your saves separately. Use a new output name. Voice-only also changes scripts and audio playback. The optional flowchart is experimental and writes extra progress information via the game's save system. Jumps can change flags, items or files. Freezes, audiovisual glitches, incompatible saves and lost progress are possible. Avoid loading emulator states across builds. No guarantee of accuracy, compatibility or fitness is made. Provided as is, subject to applicable law and the accompanying license.
+
+本工具由爱好者独立制作，与游戏开发商、发行商、平台及汉化团队无隶属或授权背书关系。游戏名称与商标仅用于说明兼容性。游戏、剧本、汉化文本、配音、美术、字体及商标等权利归各自权利人。工具代码的许可不授予任何游戏内容的使用或传播权。
+
+请仅使用自己有权使用和修改的游戏副本、素材及字体，遵守所在地法律及适用许可。项目不附带镜像、汉化补丁、语音、头像、游戏资源包、字体或存档。分享时请仅转发干净的工具包，请勿附带输入文件、提取素材、存档或生成的镜像。游戏文件在本机处理，首次安装依赖需要联网。
+
+请单独备份存档并使用新的输出文件名。仅语音模式也会改动剧本和声音播放。可选流程图仍在测试，通过游戏存档系统写入附加进度，跳转可能改变剧情标记、道具与文件状态。两种模式均可能出现卡死、影音异常、存档不兼容或进度丢失。请勿跨版本加载模拟器即时存档。在适用法律允许的范围内，本工具按现状提供，不保证准确性、兼容性或特定用途的适用性。详见 LICENSE。
+
+Credits / 致谢
+Includes code and alignment metadata from samsungapore/nonary-voice-patcher
+https://github.com/samsungapore/nonary-voice-patcher
+Revision 93c85f2dc2d5eb7266bf7d1a2eb956716d600882
+MIT License, Copyright (c) 2026 Kazuhiro. See LICENSE.
+Dependencies installed separately are governed by their own licenses.
+
+Documentation screenshots show the tool and emulator tests. Game imagery in these screenshots belongs to the respective rights holders and is excluded from the code license.
+文档截图用于展示工具界面和模拟器测试。截图中的游戏画面归相应权利人所有，不属于代码许可范围。

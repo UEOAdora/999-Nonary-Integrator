@@ -1,0 +1,3 @@
+*.arm binary
+*.png binary
+Run.cmd -text whitespace=cr-at-eol
