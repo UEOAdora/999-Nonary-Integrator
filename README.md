@@ -6,9 +6,9 @@ Add Japanese or English voice acting from your PC copy of *Nine Hours, Nine Pers
 
 **First playthrough? Choose Voice only.** The flowchart is experimental. AllTest is for development and exposes spoilers. Back up your saves before playing.
 
-[v0.28 Bugfix notes](CHANGELOG.md) · New saves default to 150 voice, 100 music and 100 SFX.
+[v0.29 Bugfix notes](CHANGELOG.md) · Flowchart jumps now restore room exploration markers for decks A, B, C and E when the selected checkpoint has the corresponding map.
 
-**In-game audio**　In either mode, open the story menu with the D-pad and press SELECT. Use up/down to choose voice, music or SFX and left/right to adjust in steps of 10. Press A to apply or B to cancel. Save in-game to keep your settings. Voice goes up to 150, music and SFX to 100. Existing saves retain their levels. Voice gain is applied before encoding with soft limiting for loud peaks.
+**In-game audio**　New saves default to 150 voice, 100 music and 100 SFX. In either mode, open the story menu with the D-pad and press SELECT. Use up/down to choose voice, music or SFX and left/right to adjust in steps of 10. Press A to apply or B to cancel. Save in-game to keep your settings. Voice goes up to 150, music and SFX to 100. Existing saves retain their levels. Voice gain is applied before encoding with soft limiting for loud peaks.
 
 | Voice only · new save | Flowchart · new game | AllTest · unrestricted |
 |:---:|:---:|:---:|
@@ -56,7 +56,7 @@ These screenshots show a fresh US game. Select Start and press A twice to begin 
 |:---:|:---:|:---:|
 | ![Select Exit after the third-class cabin](docs/screenshots/en/alltest-chart.png) | ![AllTest confirmation screen](docs/screenshots/en/alltest-confirm.png) | ![Cutscene after leaving the cabin](docs/screenshots/en/alltest-exit.png) |
 
-AllTest lets a fresh US game jump directly to an unvisited scene. Screens captured on desktop melonDS DS. Full routes, save persistence across every ending, Android builds and physical hardware remain unverified.
+AllTest lets a fresh US game jump directly to an unvisited scene. Screens captured on desktop melonDS DS. Four ending sequences were checked with existing saves on the ACG Chinese build in DeSmuME. Full playthroughs of every route, Android builds and physical hardware remain unverified.
 
 ## Support and credits
 

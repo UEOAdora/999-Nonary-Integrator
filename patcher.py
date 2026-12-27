@@ -16,7 +16,7 @@ def gui():
     from tkinter import ttk, filedialog as dialog, messagebox
 
     root = tk.Tk()
-    root.title("999  |  Nonary Integrator  0.28 beta")
+    root.title("999  |  Nonary Integrator  0.29 beta")
     root.minsize(860, 495)
     pane = ttk.Frame(root, padding=20)
     pane.pack(fill="both", expand=True)

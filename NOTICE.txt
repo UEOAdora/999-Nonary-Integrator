@@ -1,4 +1,4 @@
-Nonary Integrator 0.28  |  Unofficial fan tool  /  非官方同人工具
+Nonary Integrator 0.29  |  Unofficial fan tool  /  非官方同人工具
 
 AllTest • Development only. All nodes and spoilers visible. Collectibles, files and route flags may be wrong. Use a separate save.
 AllTest 仅建议开发使用。全节点开放，含剧透。收集品、文件和剧情标记可能缺失或异常，请使用独立存档。

@@ -6,6 +6,25 @@ static volatile H* find(int k){
  for(int j=0;j<256;j++)if(VAR[2*j]==k)return VAR+2*j+1;
  return 0;
 }
+// Common.MapFlag* sets each GET_MAP and its PASS_MAP group together.
+// Use only the destination snapshot. Other visited nodes may be on a
+// different route or later in the story. NovelEnd clears the room flags.
+static void restoreDecks(void){
+ static const H groups[][7]={
+  {13425,643,644,61846},                   // A: A31 A32 A_01
+  {13426,369,370,19138,19139,11839},       // B: A11 A12 B11 B12 B_01
+  {13427,506,19275,60983,27366,27367,27368}, // C: A21 B21 C21_0 C_01..03
+  {13429,58422}                            // E: E_03
+ };
+ for(int i=0;i<4;i++){
+  volatile H *map=find(groups[i][0]);
+  if(!map||!*map)continue;
+  for(int j=1;j<7&&groups[i][j];j++){
+   volatile H *p=find(groups[i][j]);
+   if(p)*p=1;
+  }
+ }
+}
 static void capture(int n,int load){
  if(!tagged()){
   if(load)return;
@@ -29,7 +48,8 @@ static void capture(int n,int load){
   if(load)*p=!!(HIST(q)&bit);
   else put(q,(HIST(q)&~bit)|(*p?bit:0));
  }
- if(!load)put(h,HIST(h)|bit);
+ if(load)restoreDecks();
+ else put(h,HIST(h)|bit);
 }
 static const U finals[]={61,62,34,44,46,52};
 static int seen(int n){

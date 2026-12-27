@@ -1,3 +1,19 @@
+# v0.29 · Bugfix
+
+## 中文
+
+- 修复流程图回跳后已取得的地图仍在、房间探索标记却消失的问题。旧版回跳后再次保存，缺失的标记也会写入存档。
+- 现在按目标节点记录的地图恢复 A、B、C、E 层共 15 项房间标记。回到取得地图之前的节点时，不会提前点亮后续区域。
+- 存档格式不变。请先备份游戏存档，用 v0.29 重新构建流程图版镜像。已有存档可从流程图重新进入记录了对应地图的节点，再正常保存。直接选择「继续」不会补写标记。
+- 在 DeSmuME 上用日版 ACG 汉化版测试，6 组地图场景各回跳 3 次均通过，6 次另存后重启读档均一致。另用已有测试档验证了 4 组结局顺序，包括重复达成结局和跨分支回跳。
+
+## English
+
+- Fixed missing room exploration markers after flowchart jumps. A deck map could remain available while its room markers disappeared. Saving after the jump preserved the missing markers.
+- Jumps now restore up to 15 room markers across decks A, B, C and E from the maps recorded at the selected checkpoint. Earlier checkpoints keep later areas hidden.
+- The save format is unchanged. Back up the in-game save and rebuild with the v0.29 flowchart option. To recover markers in an existing save, jump to a checkpoint that recorded the map and save again. Continue alone leaves the save unchanged.
+- Tested the ACG Chinese translation of the Japanese game in DeSmuME. All 18 jumps across six map scenarios passed, as did six save and restart checks. Four ending sequences using existing test saves covered repeated endings and jumps across branches.
+
 # v0.28 · Bugfix
 
 ## 中文
