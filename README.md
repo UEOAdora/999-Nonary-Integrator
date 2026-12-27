@@ -6,9 +6,9 @@ Add Japanese or English voice acting from your PC copy of *Nine Hours, Nine Pers
 
 **First playthrough? Choose Voice only.** The flowchart is experimental. AllTest is for development and exposes spoilers. Back up your saves before playing.
 
-| Voice only · opening | Flowchart · saved cabin visit | AllTest · unrestricted |
+| Voice only · new save | Flowchart · new game | AllTest · unrestricted |
 |:---:|:---:|:---:|
-| ![Opening countdown in Voice only](docs/screenshots/voice-only.png) | ![Prologue and third-class cabin unlocked, later scenes hidden](docs/screenshots/cabin-chart.png) | ![English chart with all nodes available](docs/screenshots/alltest-chart.png) |
+| ![Saving a new game with Voice only](docs/screenshots/en/voice-only.png) | ![Only the prologue is available on a new game](docs/screenshots/en/fresh-chart.png) | ![English chart with all nodes available](docs/screenshots/en/alltest-chart.png) |
 
 ## Pick a mode
 
@@ -28,7 +28,7 @@ Audio, flowchart language and game text are independent. For example, an English
 4. Choose the audio language and mode. With a chart enabled, the default portraits use eight DS sprites and Junpei from PC. You can also choose all PC portraits or numbers.
 5. Pick a **new** output filename and click **Build**. Start the resulting DS game in your emulator. Keep each build's saves separate and avoid loading save states from other builds.
 
-![Windows builder with Voice only selected and optional controls disabled](docs/screenshots/builder.png)
+![Windows builder with English audio and Flow EN selected](docs/screenshots/en/builder.png)
 
 ## Revisit a scene
 
@@ -38,19 +38,19 @@ The chart remembers selected story flags. It cannot restore every inventory item
 
 ### Standard flowchart · v0.26
 
-| New game | Saved cabin visit | After confirming |
+| New game | Confirm the prologue | After confirming |
 |:---:|:---:|:---:|
-| ![Only the prologue is selectable](docs/screenshots/fresh-chart.png) | ![The prologue and cabin are both unlocked](docs/screenshots/cabin-confirm.png) | ![Inside the third-class cabin](docs/screenshots/cabin-game.png) |
+| ![Only the prologue is selectable](docs/screenshots/en/fresh-chart.png) | ![Confirming the prologue with A](docs/screenshots/en/prologue-confirm.png) | ![The game saves at the prologue](docs/screenshots/en/prologue-save.png) |
 
-The first capture uses a fresh US game. The next two use an ACG Chinese save on the Japanese version. The chart follows recorded visits, so unvisited parallel branches can stay hidden. The screenshots use eight DS portraits and Junpei from PC.
+These screenshots show a fresh US game. Select Start and press A twice to begin the prologue. The chart follows recorded visits, so unvisited parallel branches can stay hidden. The screenshots use eight DS portraits and Junpei from PC.
 
 ### AllTest · development only
 
 | Select a scene | Confirm with A | Resume in game |
 |:---:|:---:|:---:|
-| ![Select Exit after the third-class cabin](docs/screenshots/alltest-chart.png) | ![AllTest confirmation screen](docs/screenshots/alltest-confirm.png) | ![Cutscene after leaving the cabin](docs/screenshots/alltest-exit.png) |
+| ![Select Exit after the third-class cabin](docs/screenshots/en/alltest-chart.png) | ![AllTest confirmation screen](docs/screenshots/en/alltest-confirm.png) | ![Cutscene after leaving the cabin](docs/screenshots/en/alltest-exit.png) |
 
-AllTest lets a fresh US game jump directly to an unvisited scene. Screens captured on desktop melonDS DS and DeSmuME. Full routes, save persistence across every ending, Android builds and physical hardware remain unverified.
+AllTest lets a fresh US game jump directly to an unvisited scene. Screens captured on desktop melonDS DS. Full routes, save persistence across every ending, Android builds and physical hardware remain unverified.
 
 ## Support and credits
 

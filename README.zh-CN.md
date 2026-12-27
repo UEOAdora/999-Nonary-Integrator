@@ -6,9 +6,9 @@
 
 **初次游玩建议选「仅语音」。** 流程图仍在测试，AllTest 会提前展示未玩过的分支。请先备份存档。
 
-| 仅语音 · 开场 | 流程图 · 已到达三等船舱 | AllTest · 全开 |
+| 仅语音 · 新建存档 | 流程图 · 已到达三等船舱 | AllTest · 全开 |
 |:---:|:---:|:---:|
-| ![仅语音开场倒计时](docs/screenshots/voice-only.png) | ![中文流程图的未到达节点显示问号](docs/screenshots/cabin-chart.png) | ![英文全开测试流程图](docs/screenshots/alltest-chart.png) |
+| ![汉化版新建存档提示](docs/screenshots/zh/voice-only.png) | ![中文流程图的未到达节点显示问号](docs/screenshots/zh/cabin-chart.png) | ![中文全开测试流程图](docs/screenshots/zh/alltest-chart.png) |
 
 ## 怎么选模式
 
@@ -28,7 +28,7 @@
 4. 选择配音和模式。启用流程图后，默认从 NDS 读取八人立绘，仅淳平使用 PC 素材。也可选全 PC 头像或仅数字。
 5. 指定一个**不存在的新文件名**，点击「开始构建」。完成后用模拟器打开生成的镜像。不同版本请使用独立存档，避免跨版本加载模拟器即时存档。
 
-![整合工具默认界面](docs/screenshots/builder.png)
+![整合工具选择日语配音和中文流程图](docs/screenshots/zh/builder.png)
 
 ## 如何打开和操作流程图
 
@@ -40,17 +40,17 @@
 
 | 新档仅开放序章 | 存档已到达三等船舱 | 确认后进入密室 |
 |:---:|:---:|:---:|
-| ![仅序章可选](docs/screenshots/fresh-chart.png) | ![序章与三等船舱连续点亮](docs/screenshots/cabin-confirm.png) | ![回到三等船舱](docs/screenshots/cabin-game.png) |
+| ![仅序章可选](docs/screenshots/zh/fresh-chart.png) | ![序章与三等船舱连续点亮](docs/screenshots/zh/cabin-confirm.png) | ![回到三等船舱](docs/screenshots/zh/cabin-game.png) |
 
-左图为美版新档，中图和右图为日版 ACG 汉化存档。普通流程图按实际到达记录开放，未走过的平行分支可以保留问号。截图使用默认混合头像，八人来自 NDS，淳平来自 PC。
+三张图均来自日版 ACG 汉化镜像，左图为新档，中图和右图使用已到达三等船舱的存档。普通流程图按实际到达记录开放，未走过的平行分支可以保留问号。截图使用默认混合头像，八人来自 NDS，淳平来自 PC。
 
 ### AllTest 全开测试 · 仅建议开发使用
 
 | 选择「离开」 | 再按 A 确认 | 进入逃出三等船舱后的剧情 |
 |:---:|:---:|:---:|
-| ![选择离开节点](docs/screenshots/alltest-chart.png) | ![确认跳转](docs/screenshots/alltest-confirm.png) | ![进入对应剧情](docs/screenshots/alltest-exit.png) |
+| ![选择离开节点](docs/screenshots/zh/alltest-chart.png) | ![确认跳转](docs/screenshots/zh/alltest-confirm.png) | ![进入对应剧情](docs/screenshots/zh/alltest-exit.png) |
 
-上图使用美版空存档，展示 AllTest 如何直接跳到未玩过的剧情。以上截图来自桌面版 melonDS DS 和 DeSmuME。全路线、各结局存档继承、安卓端及实机仍待验证。
+上图使用日版 ACG 汉化镜像和空存档，展示 AllTest 如何直接跳到未玩过的剧情。以上截图来自桌面版 melonDS DS 和 DeSmuME。全路线、各结局存档继承、安卓端及实机仍待验证。
 
 ## 反馈与致谢
 
