@@ -20,6 +20,8 @@ Add Japanese or English voice acting from your PC copy of *Nine Hours, Nine Pers
 
 Audio, flowchart language and game text are independent. For example, an English DS game can use Japanese voices and a Chinese chart. The original dialogue stays in English.
 
+**Voice acting during the final puzzle** · The PC and DS versions have different final puzzles. All modes keep the original DS Sudoku and dual-screen presentation. The Sudoku instructions are text-only by design. Dialogue shared by both versions before and after the puzzle still uses PC voices matched line by line.
+
 ## Build on Windows
 
 1. Install **64-bit Python 3.12** with pip and Tcl/Tk. Download and extract the ZIP, then run **Run.cmd**. First launch needs internet access to install dependencies. Your game files are processed locally.
