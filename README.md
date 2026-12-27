@@ -8,7 +8,7 @@ Add Japanese or English voice acting from your PC copy of *Nine Hours, Nine Pers
 
 [v0.29 Bugfix notes](CHANGELOG.md) · Flowchart jumps now restore room exploration markers for decks A, B, C and E when the selected checkpoint has the corresponding map.
 
-**In-game audio**　New saves default to 150 voice, 100 music and 100 SFX. In either mode, open the story menu with the D-pad and press SELECT. Use up/down to choose voice, music or SFX and left/right to adjust in steps of 10. Press A to apply or B to cancel. Save in-game to keep your settings. Voice goes up to 150, music and SFX to 100. Existing saves retain their levels. Voice gain is applied before encoding with soft limiting for loud peaks.
+**Dialogue hard to hear?** [Adjust the volume in game](#adjust-the-volume-in-game) · Press **↓** during dialogue, then press **SELECT**.
 
 | Voice only · new save | Flowchart · new game | AllTest · unrestricted |
 |:---:|:---:|:---:|
@@ -35,6 +35,20 @@ Audio, flowchart language and game text are independent. For example, an English
 5. Pick a **new** output filename and click **Build**. Start the resulting DS game in your emulator. Keep each build's saves separate and avoid loading save states from other builds.
 
 ![Windows builder with English audio and Flow EN selected](docs/screenshots/en/builder.png)
+
+## Adjust the volume in game
+
+Since v0.28, both **Voice only** and **Flowchart** builds let you adjust **VOICE** (dialogue), **MUSIC** and **SFX** (sound effects) independently. New saves default to **150 / 100 / 100**, the maximum for each channel. Existing saves use the last levels you saved. The builder boosts dialogue before encoding and soft-limits loud peaks.
+
+| 1 · Open the story menu | 2 · Lower the music | 3 · Save your settings |
+|:---:|:---:|:---:|
+| ![The story menu shows SELECT AUDIO at the bottom right of the lower screen](docs/screenshots/en/audio-menu.png) | ![MUSIC highlighted on the upper screen with the level reduced from 100 to 80](docs/screenshots/en/audio-mixer.png) | ![The lower screen shows Finished saving](docs/screenshots/en/audio-saved.png) |
+
+1. **Open the mixer.** During dialogue, press **↓** on the D-pad. When `SELECT AUDIO` appears at the bottom right of the lower screen, release the D-pad and press **SELECT**. The upper screen will show `999 AUDIO`.
+2. **Adjust a channel.** Use **↑ / ↓** to choose a channel and **← / →** to change its level in steps of 10, down to 0. If dialogue is hard to hear, leave voice at 150, press **↓** to highlight **MUSIC**, then press **←** twice to lower it to 80.
+3. **Apply and save.** Press **A** to apply or **B** to discard your changes. Voice and sound effects change on the next clip. To keep the settings after reloading, press **START** back in the story menu, confirm the overwrite and wait for “Finished saving.”
+
+**SELECT does nothing?** Return to a dialogue scene and open the story menu first. On an emulator, check which controls are mapped to the DS **SELECT** (mixer) and **START** (save) buttons.
 
 ## Revisit a scene
 
