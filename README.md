@@ -6,9 +6,9 @@ Add Japanese or English voice acting from your PC copy of *Nine Hours, Nine Pers
 
 **First playthrough? Choose Voice only.** The flowchart is experimental. AllTest is for development and exposes spoilers. Back up your saves before playing.
 
-| Voice only · opening | Flowchart · recorded choice | AllTest · unrestricted |
+| Voice only · opening | Flowchart · saved cabin visit | AllTest · unrestricted |
 |:---:|:---:|:---:|
-| ![Opening countdown in Voice only](docs/screenshots/voice-only.png) | ![Chinese chart with a single test visit](docs/screenshots/flow.png) | ![English chart with all nodes available](docs/screenshots/alltest.png) |
+| ![Opening countdown in Voice only](docs/screenshots/voice-only.png) | ![Prologue and third-class cabin unlocked, later scenes hidden](docs/screenshots/cabin-chart.png) | ![English chart with all nodes available](docs/screenshots/alltest-chart.png) |
 
 ## Pick a mode
 
@@ -36,13 +36,21 @@ In a flowchart build, choose **Start / New Game** at the title screen. **Continu
 
 The chart remembers selected story flags. It cannot restore every inventory item, file or route condition. Old read markers and endings may appear without a selectable checkpoint. Saving after a jump can overwrite your previous progress.
 
-### Tested on desktop melonDS DS · v0.26
+### Standard flowchart · v0.26
+
+| New game | Saved cabin visit | After confirming |
+|:---:|:---:|:---:|
+| ![Only the prologue is selectable](docs/screenshots/fresh-chart.png) | ![The prologue and cabin are both unlocked](docs/screenshots/cabin-confirm.png) | ![Inside the third-class cabin](docs/screenshots/cabin-game.png) |
+
+The first capture uses a fresh US game. The next two use an ACG Chinese save on the Japanese version. The chart follows recorded visits, so unvisited parallel branches can stay hidden. The screenshots use eight DS portraits and Junpei from PC.
+
+### AllTest · development only
 
 | Select a scene | Confirm with A | Resume in game |
 |:---:|:---:|:---:|
-| ![Select Exit after the third-class cabin](docs/screenshots/alltest.png) | ![AllTest confirmation screen](docs/screenshots/confirm.png) | ![Cutscene after leaving the cabin](docs/screenshots/exit.png) |
+| ![Select Exit after the third-class cabin](docs/screenshots/alltest-chart.png) | ![AllTest confirmation screen](docs/screenshots/alltest-confirm.png) | ![Cutscene after leaving the cabin](docs/screenshots/alltest-exit.png) |
 
-These captures show AllTest on a fresh US game. For the restricted chart test, a single visit was seeded in emulator memory. The [4/5 door node](docs/screenshots/flow.png) led to the [door choice](docs/screenshots/door.png). These checks cover navigation and scene loading. Full routes, save persistence across every ending, Android builds and physical hardware remain unverified.
+AllTest lets a fresh US game jump directly to an unvisited scene. Screens captured on desktop melonDS DS and DeSmuME. Full routes, save persistence across every ending, Android builds and physical hardware remain unverified.
 
 ## Support and credits
 

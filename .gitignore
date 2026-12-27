@@ -26,9 +26,11 @@ private/
 build/
 dist/
 !/docs/screenshots/voice-only.png
-!/docs/screenshots/door.png
 !/docs/screenshots/builder.png
-!/docs/screenshots/exit.png
-!/docs/screenshots/alltest.png
-!/docs/screenshots/confirm.png
-!/docs/screenshots/flow.png
+!/docs/screenshots/alltest-chart.png
+!/docs/screenshots/alltest-confirm.png
+!/docs/screenshots/alltest-exit.png
+!/docs/screenshots/cabin-chart.png
+!/docs/screenshots/cabin-confirm.png
+!/docs/screenshots/cabin-game.png
+!/docs/screenshots/fresh-chart.png
