@@ -6,7 +6,10 @@ import ndspy.rom, ndspy._common
 import story, mixer
 import resources as res
 import sound_registry, silence_text_bleeps as bleeps
-from voice_audio import validate_se
+from voice_audio import split_voice_output, validate_se
+
+VOICE_DEFAULT = 150
+VOICE_MAX = 300
 
 
 def hook(r, binary):
@@ -166,6 +169,8 @@ def install(r, stream):
     r.setFileByName(p, s)
     entries = []
     for i, b in enumerate(stream):
+        info = validate_se(b, names[i], res.IDS[i])
+        b = split_voice_output(b, info)
         validate_se(b, names[i], res.IDS[i])
         entries.append(b)
     if len(entries) != len(names):
@@ -198,7 +203,7 @@ def run(
     log=print,
     alltest=False,
     mixed=False,
-    voice_level=150,
+    voice_level=VOICE_DEFAULT,
     music_level=100,
     sfx_level=100,
 ):
@@ -209,8 +214,8 @@ def run(
     if lang not in ("en", "jp") or chart not in ("zh", "en", "off"):
         raise ValueError("Invalid option")
     levels = (voice_level, music_level, sfx_level)
-    if voice_level not in range(0, 151, 10) or any(v not in range(0, 101, 10) for v in levels[1:]):
-        raise ValueError("Voice must be 0..150, music and SFX 0..100 in steps of 10")
+    if voice_level not in range(0, VOICE_MAX + 1, 10) or any(v not in range(0, 101, 10) for v in levels[1:]):
+        raise ValueError(f"Voice must be 0..{VOICE_MAX}, music and SFX 0..100 in steps of 10")
     log("Checking NDS / 检查镜像")
     r, mapping = read_rom(rom)
     jp = r.idCode == b"BSKJ"

@@ -609,13 +609,28 @@ def inspect_se(
     bank_id = _u16(data, swdl + 0x0E)
     if _u16(data, sedl + 0x0E) != bank_id:
         raise VoiceAudioError("SWDL and SEDL bank IDs disagree")
-    track = _find_once(data, b"trk ", sedl, subheader)
-    track_end = track + CHUNK_HEADER_SIZE + _u32(data, track + 12)
     # Match the complete bank-select instruction.  Looking for the opcode
     # byte alone becomes ambiguous whenever either byte of the generated
     # bank ID is itself 0xA8 (for example ID 0xC9A8).
     bank_select = b"\xA8" + struct.pack(">H", bank_id)
-    _find_once(data, bank_select, track + CHUNK_HEADER_SIZE, track_end)
+    seq = _find_once(data, b"seq ", sedl, subheader)
+    if seq + 0x50 > subheader:
+        raise VoiceAudioError("truncated voice sequence header")
+    seq_end = seq + CHUNK_HEADER_SIZE + _u32(data, seq + 12)
+    count = data[seq + 0x26]
+    if count not in (1, 2) or data[seq + 0x27] != count or seq_end > subheader:
+        raise VoiceAudioError("unexpected voice sequence layout")
+    track = seq + 0x50
+    for _ in range(count):
+        if data[track : track + 4] != b"trk " or track + CHUNK_HEADER_SIZE > seq_end:
+            raise VoiceAudioError("missing voice track")
+        track_end = track + CHUNK_HEADER_SIZE + _u32(data, track + 12)
+        if track_end > seq_end:
+            raise VoiceAudioError("voice track extends beyond sequence")
+        _find_once(data, bank_select, track + CHUNK_HEADER_SIZE, track_end)
+        track = _align(track_end, 4)
+    if data[track : track + 4] != b"eoc " or track + CHUNK_HEADER_SIZE != seq_end:
+        raise VoiceAudioError("invalid voice sequence end")
     bnkl = _find_once(data, b"bnkl", sedl, subheader)
     if _u16(data, bnkl + 0x28) != bank_id:
         raise VoiceAudioError("BNKL bank ID disagrees")
@@ -653,6 +668,57 @@ def validate_se(
 ) -> SeInfo:
     """Public validation API; returns parsed metadata or raises on mismatch."""
     return inspect_se(data, expected_name, expected_internal_id)
+
+
+def split_voice_output(data: bytes, info: SeInfo) -> bytes:
+    """Play the same mono sample on left and right using the DS two-track layout.
+
+    The single centered track already runs at the maximum script level.
+    Independent panning adds headroom without boosting or duplicating PCMD.
+    Only the generated wake-template voices use this conversion.
+    """
+    sedl, sub = info.sedl_offset, info.subheader_offset
+    seq = sedl + 0x40
+    track = seq + 0x50
+    kgrp = _find_once(data, b"kgrp", info.swdl_offset, info.pcmd_offset)
+    if (
+        data[seq : seq + 4] != b"seq "
+        or data[seq + 0x26 : seq + 0x28] != b"\x01\x01"
+        or _u32(data, seq + 12) != 0x7C
+        or _u32(data, track + 12) != 25
+        or data[track + 16 : track + 23] != b"\x01\x00\x00\x00\xE3\x7F\xA8"
+        or data[track + 25 : track + 27] != b"\xAC\x00"
+        or data[kgrp + 24 : kgrp + 27] != b"\x01\x00\x01"
+    ):
+        raise VoiceAudioError(f"unsupported single-track voice template: {info.name}")
+
+    def channel(index: int, pan: int) -> bytes:
+        # Track/channel IDs are one-based/zero-based respectively. Insert
+        # the pan event after program select, preserving the original timing.
+        part = bytearray(data[track : track + 44])
+        part[16:18] = bytes((index + 1, index))
+        part[27:27] = bytes((0xE8, pan))
+        part.extend(b"\x98" * 10)  # end events and padding to 56 bytes
+        _put_u32(part, 12, 39)
+        return bytes(part)
+
+    out = bytearray(data[:track])
+    out[kgrp + 26] = 2  # allow both channels in voice key group 1
+    out[seq + 0x26 : seq + 0x28] = b"\x02\x02"
+    out.extend(channel(0, 0))
+    out.extend(channel(1, 127))
+    old_end = seq + CHUNK_HEADER_SIZE + _u32(data, seq + 12)
+    out.extend(data[old_end - CHUNK_HEADER_SIZE : old_end])  # EOC
+    _put_u32(out, seq + 12, len(out) - seq - CHUNK_HEADER_SIZE)
+    out.extend(data[_align(old_end, 16) : sub])
+    new_sub = len(out)
+    _put_u32(out, sedl + 8, new_sub - sedl)
+    out.extend(data[sub : info.relocation_offset])
+    _put_u32(out, 4, new_sub)
+    _put_u32(out, 8, len(out))
+    out.extend(encode_sir0_relocations((4, 8, new_sub, new_sub + 4)))
+    out.extend(b"\xAA" * (-len(out) % 16))
+    return bytes(out)
 
 
 def read_dse_internal_id(data: bytes, source: str = "DSE resource") -> int:

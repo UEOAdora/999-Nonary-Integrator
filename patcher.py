@@ -116,7 +116,7 @@ def gui():
         t.pack(side="left", padx=(5, 14))
         return t
 
-    voice_level = level("Voice / 人声", 150, 150)
+    voice_level = level("Voice / 人声", engine.VOICE_DEFAULT, engine.VOICE_MAX)
     music_level = level("Music / 配乐", 100)
     sfx_level = level("SFX / 音效", 100)
     dev = tk.BooleanVar(value=False)
@@ -258,11 +258,11 @@ def main():
         "--mixed", action="store_true", help="NDS portraits plus PC Junpei"
     )
     p.add_argument("--alltest", action="store_true", help=DEV_WARNING)
-    for name, default in (("voice", 150), ("music", 100), ("sfx", 100)):
+    for name, default in (("voice", engine.VOICE_DEFAULT), ("music", 100), ("sfx", 100)):
         p.add_argument(
             "--" + name + "-level",
             type=int,
-            choices=range(0, 151 if name == "voice" else 101, 10),
+            choices=range(0, engine.VOICE_MAX + 1 if name == "voice" else 101, 10),
             default=default,
             help=f"Initial {name} mix (default {default})",
         )

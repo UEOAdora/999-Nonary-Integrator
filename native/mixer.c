@@ -8,6 +8,7 @@ typedef unsigned int W;
 #define PAL ((volatile H*)0x5000000)
 #define VRAM ((volatile H*)0x6000000)
 #define LEVEL ((volatile U*)0x23af0f0)
+#define VOICE_STEPS 30
 static void frame(void){while(VCOUNT>=192){}while(VCOUNT<192){}}
 static const U glyph[][5]={
  {62,81,73,69,62},{0,66,127,64,0},{98,81,73,73,70},{34,65,73,73,54},{24,20,18,127,16},
@@ -54,10 +55,10 @@ static void draw(int row,U *v){
   int y=49+i*35,c=i==row?3:1;
   if(i==row)rect(10,y-7,236,28,5);
   text(18,y,i==0?"VOICE":i==1?"MUSIC":"SFX",c,2);
-  int step=i?11:7;
-  for(int j=0;j<(i?10:15);j++)
-   rect(88+j*step,y,step-2,14,j<v[i]?(i==row||j>=10?3:2):4);
-  char num[4]={v[i]>=10?'1':' ',48+v[i]%10,'0',0};
+  int step=i?11:3;
+  for(int j=0;j<(i?10:VOICE_STEPS);j++)
+   rect(88+j*step+(i?0:j/5*3),y,i?9:2,14,j<v[i]?(i==row||j>=15?3:2):4);
+  char num[4]={v[i]>=10?'0'+v[i]/10:' ','0'+v[i]%10,'0',0};
   text(204,y,num,c,2);
  }
  rect(12,149,232,1,4);
@@ -88,7 +89,7 @@ __attribute__((section(".entry"))) void mixer(void){
   if(e&1){for(int j=0;j<3;j++)LEVEL[j]=value[j];mix_save(1);break;}
   if(e&64)row=row?row-1:2;
   if(e&128)row=row==2?0:row+1;
-  if(e&16 && value[row]<(row?10:15))value[row]++;
+  if(e&16 && value[row]<(row?10:VOICE_STEPS))value[row]++;
   if(e&32 && value[row])value[row]--;
   if(e&240)draw(row,value);
  }
@@ -101,7 +102,20 @@ __attribute__((section(".entry"))) void mixer(void){
 }
 __attribute__((section(".scale"))) int scale(int volume,int music){
  if(music)last_music=volume;
- if(!music && volume==256)return (127*LEVEL[0]+7)/15;
+ if(!music && volume==256){
+  // DSE's response is roughly quadratic. The two voice tracks give us
+  // twice the amplitude, so 90 (127/sqrt(2)) preserves the old 150 level.
+  // The driver rounds low levels to silence. Use the first five audible
+  // steps, then follow the old curve up to 150. At the high end leave
+  // about 0.6 dB for overlapping music and effects.
+  static const U voice[]={
+    0,15,18,24,27,30,36,42,48,54,60,66,72,78,84,
+    90,93,96,98,101,103,105,108,110,112,114,116,118,120,122,123
+  };
+  int v=LEVEL[0];
+  if(v>VOICE_STEPS)v=VOICE_STEPS;
+  return voice[v];
+ }
  if(volume<0 || volume>127)return volume;
  return (volume*LEVEL[music?1:2]+5)/10;
 }
@@ -112,7 +126,7 @@ static void mix_save(int put){
  volatile H *p=(volatile H*)(LEVEL[3]?0x234cbc4:0x235183c)+469;
  U m[6];int occupied=0;
  for(int i=0;i<6;i++){m[i]=p[i]>>8;occupied|=m[i];}
- if(occupied && (m[0]!='M'||m[1]!='X'||m[2]>15||m[3]>10||m[4]>10||m[5]!=(201^m[2]^m[3]^m[4])))return;
+ if(occupied && (m[0]!='M'||m[1]!='X'||m[2]>VOICE_STEPS||m[3]>10||m[4]>10||m[5]!=(201^m[2]^m[3]^m[4])))return;
  if(put){
   // The game stages a separate snapshot before opening the save dialog.
   volatile H *snapshot=p+0x4a40/2;

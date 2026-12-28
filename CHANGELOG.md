@@ -1,3 +1,15 @@
+# 未发布 · Unreleased
+
+## 中文
+
+- 修复人声调到 150 后仍偏轻、无法再提高的问题。人声范围扩展到 **0–300**，默认仍为 **150**。配乐和音效保持 **0–100**。
+- 左右声道共用同一份对白采样，给人声留出额外增益。请备份游戏存档并重新构建镜像。旧档保留已保存的音量，剧情菜单中按 **SELECT** 可继续调高人声。
+
+## English
+
+- Raised the voice limit to **300** for players who still found dialogue too quiet at **150**. The default remains **150**. Music and effects still range from **0 to 100**.
+- Two playback channels share one dialogue sample to provide extra gain. Back up your in-game save and rebuild the ROM. Existing saves retain their levels. Press **SELECT** in the story menu to raise the voice level.
+
 # v0.29 · Bugfix
 
 ## 中文

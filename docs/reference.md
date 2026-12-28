@@ -22,6 +22,16 @@ python patcher.py --rom game.nds --voice my.nvpack --lang jp --chart zh --out ch
 
 CLI portraits / 命令行头像选项 • --mixed (NDS + PC Junpei / 仅淳平用 PC), --faces (all PC / 全 PC), neither (numbers / 默认数字)。Use --chart off, en or zh. If needed use --font with a compatible local font file. Defaults are Consolas and SimSun on Windows. Windows 默认使用 Consolas 和宋体，缺少字体时可用 --font 指定合适字体。
 
+| Initial level / 初始音量 | Range / 范围 | Default / 默认 |
+|---|---:|---:|
+| `--voice-level` | 0–300 | 150 |
+| `--music-level` | 0–100 | 100 |
+| `--sfx-level` | 0–100 | 100 |
+
+Use steps of 10. Saved levels override build defaults. Dialogue uses two playback channels sharing one mono sample. The numbers are mixer settings, not a measure of perceived loudness.
+
+每次调整 10，读档时优先使用已保存的音量。人声由左右两个播放通道共用一份单声道采样。面板数字表示调音档位，不能直接换算成听感倍数。
+
 The five .arm files contain compiled flowchart and mixer code and layout data. To rebuild them, put Zig 0.13.0 on PATH and run native/rebuild.ps1. The JSON files hold mapping data, IDs, hashes and menu text. Portrait keys identify textures in your own archive. No portrait pixels are included. See [NOTICE.txt](../NOTICE.txt) and [LICENSE](../LICENSE) for credits.
 
 五个 .arm 文件为流程图、调音菜单程序及布局，可用 Zig 0.13.0 和 native/rebuild.ps1 重建。JSON 只保存映射、标识、校验值和界面文字。头像索引用于在玩家的 PC 资源中定位图片，不含头像图像。
