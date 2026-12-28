@@ -36,6 +36,20 @@ Audio, flowchart language and game text are independent. For example, an English
 
 ![Windows builder with English audio and Flow EN selected](docs/screenshots/en/builder.png)
 
+## Transfer a save between the ACG base game, Voice only and Flowchart
+
+On the ACG Chinese translation of the Japanese game, sharing a save directly can cause a black screen or skipped dialogue. Close the game and run `python save_converter.py` with Python 3 and Tk. Keep `save_pages.json` beside the script. The repository provides source code. If you already have the separately packaged `999-SaveConverter.exe`, you can use it instead.
+
+1. Select an in-game `.sav` or `.dsv`, choose the **destination** build and click **备份并转换** (Back up and convert).
+2. The tool writes a timestamped copy to `999_Save_Backups` beside the source and verifies every byte before creating the output. A failed backup stops conversion. Existing files are never overwritten.
+3. Set aside the destination's existing save. Copy the output to the destination save folder under the expected name. Choose Continue and check the scene before saving. To switch back, convert the latest save again.
+
+To return to the Japanese game with only the ACG Chinese translation applied, select **ACG 原版** (`--to original`). The converter keeps existing mixer settings. The base game has no mixer menu.
+
+For command-line conversion, run `python save_converter.py game.sav --to chart`. The destination options are `original` (ACG base), `voice` and `chart`. Only the Japanese DS game with the ACG Chinese translation is supported. US and native 3DS saves are unsupported.
+
+To restore, close the game and copy the backup to the source game's save folder under its original filename. The tool cannot convert emulator save states or reconstruct missing route history. If a position is unsupported, save again during regular dialogue in the source build.
+
 ## Adjust the volume in game
 
 Both **Voice only** and **Flowchart** builds let you adjust each channel independently. **VOICE** (dialogue) ranges from **0 to 300** and defaults to **150**. **MUSIC** and **SFX** (sound effects) range from **0 to 100** and both default to **100**. Existing saves use the last levels you saved.

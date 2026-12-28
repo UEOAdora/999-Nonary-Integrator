@@ -2,11 +2,13 @@
 
 ## 中文
 
+- 新增日版 ACG 汉化存档转换器，可在原版、仅语音版与流程图版之间转换游戏内 `.sav` 或 `.dsv`。工具先备份并校验原档，再写入新文件，保留已保存的音量设置。
 - 修复人声调到 150 后仍偏轻、无法再提高的问题。人声范围扩展到 **0–300**，默认仍为 **150**。配乐和音效保持 **0–100**。
 - 左右声道共用同一份对白采样，给人声留出额外增益。请备份游戏存档并重新构建镜像。旧档保留已保存的音量，剧情菜单中按 **SELECT** 可继续调高人声。
 
 ## English
 
+- Added a converter for in-game `.sav` and `.dsv` files from the ACG Chinese DS translation. Switch between the base, voice-only and flowchart builds with a verified backup and a new output file. Saved mixer settings are preserved.
 - Raised the voice limit to **300** for players who still found dialogue too quiet at **150**. The default remains **150**. Music and effects still range from **0 to 100**.
 - Two playback channels share one dialogue sample to provide extra gain. Back up your in-game save and rebuild the ROM. Existing saves retain their levels. Press **SELECT** in the story menu to raise the voice level.
 
