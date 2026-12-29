@@ -24,11 +24,11 @@ CLI portraits / 命令行头像选项 • --mixed (NDS + PC Junpei / 仅淳平�
 
 | Initial level / 初始音量 | Range / 范围 | Default / 默认 |
 |---|---:|---:|
-| `--voice-level` | 0–300 | 150 |
+| `--voice-level` | 0–100 | 38 |
 | `--music-level` | 0–100 | 100 |
 | `--sfx-level` | 0–100 | 100 |
 
-Use steps of 10. Saved levels override build defaults. Dialogue uses two playback channels sharing one mono sample. The numbers are mixer settings, not a measure of perceived loudness.
+Voice moves in steps of 1, music and effects in steps of 10. Hold left or right to repeat. 人声每格 1，配乐和音效每格 10，长按左右键可连续调整。 Saved levels override build defaults. Dialogue uses two playback channels sharing one mono sample. The numbers are mixer settings, not a measure of perceived loudness.
 
 每次调整 10，读档时优先使用已保存的音量。人声由左右两个播放通道共用一份单声道采样。面板数字表示调音档位，不能直接换算成听感倍数。
 

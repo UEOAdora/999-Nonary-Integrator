@@ -8,8 +8,8 @@ import resources as res
 import sound_registry, silence_text_bleeps as bleeps
 from voice_audio import split_voice_output, validate_se
 
-VOICE_DEFAULT = 150
-VOICE_MAX = 300
+VOICE_DEFAULT = 38
+VOICE_MAX = 100
 
 
 def hook(r, binary):
@@ -214,7 +214,7 @@ def run(
     if lang not in ("en", "jp") or chart not in ("zh", "en", "off"):
         raise ValueError("Invalid option")
     levels = (voice_level, music_level, sfx_level)
-    if voice_level not in range(0, VOICE_MAX + 1, 10) or any(v not in range(0, 101, 10) for v in levels[1:]):
+    if voice_level not in range(0, VOICE_MAX + 1) or any(v not in range(0, 101, 10) for v in levels[1:]):
         raise ValueError(f"Voice must be 0..{VOICE_MAX}, music and SFX 0..100 in steps of 10")
     log("Checking NDS / 检查镜像")
     r, mapping = read_rom(rom)

@@ -21,7 +21,7 @@ def install(r, levels, chart):
     )
     assert len(code) < 4096 and code[256:260] == bytes.fromhex("000051e3")
     code.extend(bytes(4096 - len(code)))
-    code[240:244] = bytes([*(i // 10 for i in levels), us])
+    code[240:244] = bytes([levels[0], levels[1] // 10, levels[2] // 10, us])
 
     def read(i):
         return struct.unpack_from("<I", arm, i)[0]
@@ -90,7 +90,7 @@ def install(r, levels, chart):
     key = 0x2128 if us else 0x21AC
     if read(key) != 0xE1C020B0 or read(key+4) != 0xE12FFF1E:
         raise ValueError("Unsupported input routine")
-    struct.pack_into("<I",arm,key,branch(section.ramAddress+key,BASE+0xe80))
+    struct.pack_into("<I",arm,key,branch(section.ramAddress+key,BASE+0xf20))
     section.data = arm
     ar.sections.append(ar.Section(code, BASE, 0))
     r.arm9 = ar.save(compress=False)

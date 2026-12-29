@@ -107,16 +107,16 @@ def gui():
     audio_panel = ttk.Frame(pane)
     audio_panel.grid(row=6, column=0, columnspan=2, sticky="w", pady=6)
 
-    def level(label, default, maximum=100):
+    def level(label, default, step=10):
         ttk.Label(audio_panel, text=label).pack(side="left")
         t = ttk.Combobox(
-            audio_panel, state="readonly", values=list(range(0, maximum + 1, 10)), width=4
+            audio_panel, state="readonly", values=list(range(0, 101, step)), width=4
         )
         t.set(str(default))
         t.pack(side="left", padx=(5, 14))
         return t
 
-    voice_level = level("Voice / 人声", engine.VOICE_DEFAULT, engine.VOICE_MAX)
+    voice_level = level("Voice / 人声", engine.VOICE_DEFAULT, 1)
     music_level = level("Music / 配乐", 100)
     sfx_level = level("SFX / 音效", 100)
     dev = tk.BooleanVar(value=False)
@@ -262,7 +262,7 @@ def main():
         p.add_argument(
             "--" + name + "-level",
             type=int,
-            choices=range(0, engine.VOICE_MAX + 1 if name == "voice" else 101, 10),
+            choices=range(0, 101, 1 if name == "voice" else 10),
             default=default,
             help=f"Initial {name} mix (default {default})",
         )

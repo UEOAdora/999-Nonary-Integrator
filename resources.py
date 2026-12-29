@@ -167,14 +167,28 @@ def heads(pc, index, rom, mixed):
             yield texture(pc, index, key, digest)
 
 
-def boost_voice(pcm):
-    """Add 3.52 dB before ADPCM encoding, with a soft knee for loud peaks."""
-    x = np.asarray(pcm, dtype=np.float64) * 1.5
+def _limit_voice(x):
     high = np.abs(x) > 24576
     x[high] = np.sign(x[high]) * (
         24576 + 6400 * np.tanh((np.abs(x[high]) - 24576) / 6400)
     )
-    return np.rint(x).astype(np.int16)
+    return x
+
+
+def boost_voice(pcm):
+    """Target 4/3 of the previous RMS with a single gain per line."""
+    samples = np.asarray(pcm, dtype=np.float64)
+    gain = 2.0
+    if np.any(np.abs(samples) > 12288):
+        # Compensate for the limiter without changing gain mid-sentence.
+        # Bound extra gain for heavily compressed or already loud lines.
+        target = np.sum(_limit_voice(samples * 1.5) ** 2) * (16 / 9)
+        for _ in range(3):
+            energy = np.sum(_limit_voice(samples * gain) ** 2)
+            if energy >= target * 0.998:
+                break
+            gain = min(2.7, gain * (target / energy) ** 0.5)
+    return np.rint(_limit_voice(samples * gain)).astype(np.int16)
 
 
 def encode_chunk(args):

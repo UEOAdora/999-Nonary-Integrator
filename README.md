@@ -52,16 +52,16 @@ To restore, close the game and copy the backup to the source game's save folder 
 
 ## Adjust the volume in game
 
-Both **Voice only** and **Flowchart** builds let you adjust each channel independently. **VOICE** (dialogue) ranges from **0 to 300** and defaults to **150**. **MUSIC** and **SFX** (sound effects) range from **0 to 100** and both default to **100**. Existing saves use the last levels you saved.
+Both **Voice only** and **Flowchart** use **0–100** for all three levels. **VOICE** defaults to **38** (about 150 on the old scale). **75** corresponds to the old maximum of 300. **100** targets the equivalent of 400, with soft limiting on loud peaks. **MUSIC** and **SFX** both default to **100**.
 
-If VOICE stops at 150, back up your in-game save, rebuild the ROM with the current tool and load your save from the game's menu. Avoid loading emulator save states across versions.
+Back up your in-game save, rebuild the ROM and load your save from the game's menu. Saved voice levels convert automatically. Avoid loading emulator save states across versions.
 
-| 1 · Open the story menu | 2 · Raise the voice level | 3 · Save your settings |
+| 1 · Open the story menu | 2 · Adjust levels (old scale shown) | 3 · Save your settings |
 |:---:|:---:|:---:|
-| ![The story menu shows SELECT AUDIO at the bottom right of the lower screen](docs/screenshots/en/audio-menu.png) | ![VOICE set to 300 on the upper screen, with MUSIC and SFX both at 100](docs/screenshots/en/audio-mixer.png) | ![The lower screen shows Finished saving](docs/screenshots/en/audio-saved.png) |
+| ![The story menu shows SELECT AUDIO at the bottom right of the lower screen](docs/screenshots/en/audio-menu.png) | ![Previous mixer showing 300, now equivalent to 75](docs/screenshots/en/audio-mixer.png) | ![The lower screen shows Finished saving](docs/screenshots/en/audio-saved.png) |
 
 1. **Open the mixer.** During dialogue, press **↓** on the D-pad. When `SELECT AUDIO` appears at the bottom right of the lower screen, release the D-pad and press **SELECT**. The upper screen will show `999 AUDIO`.
-2. **Raise the voice level.** Use **↑ / ↓** to select **VOICE** and **← / →** to adjust it in steps of 10. From the default of 150, press **→** five times to try 200. Listen to the next line before raising it further, up to 300. If the music still masks dialogue, try lowering **MUSIC** to 80.
+2. **Adjust levels.** Select a row with **↑ / ↓**. Tap **← / →** for one step or hold to keep adjusting. Release to stop. Voice moves by 1, music and effects by 10. Try **75** for dialogue and listen to the next line before raising it further.
 3. **Apply and save.** Press **A** to apply or **B** to discard your changes. Voice and sound effects change on the next clip. To keep the settings after reloading, press **START** back in the story menu, confirm the overwrite and wait for “Finished saving.”
 
 **SELECT does nothing?** Return to a dialogue scene and open the story menu first. On an emulator, check which controls are mapped to the DS **SELECT** (mixer) and **START** (save) buttons.

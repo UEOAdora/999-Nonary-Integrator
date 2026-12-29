@@ -8,7 +8,16 @@ typedef unsigned int W;
 #define PAL ((volatile H*)0x5000000)
 #define VRAM ((volatile H*)0x6000000)
 #define LEVEL ((volatile U*)0x23af0f0)
-#define VOICE_STEPS 30
+// Repeat only a single horizontal direction. Releasing or switching rows
+// disarms it until the next press.
+static int adjust(int keys,int edge,int *delay){
+ int dir=keys&48;
+ if(!dir || dir==48 || (edge&192)){*delay=0;return 0;}
+ if(edge&dir)*delay=18;
+ else if(!*delay || --*delay)return 0;
+ else *delay=3;
+ return dir==16?1:-1;
+}
 static void frame(void){while(VCOUNT>=192){}while(VCOUNT<192){}}
 static const U glyph[][5]={
  {62,81,73,69,62},{0,66,127,64,0},{98,81,73,73,70},{34,65,73,73,54},{24,20,18,127,16},
@@ -55,10 +64,13 @@ static void draw(int row,U *v){
   int y=49+i*35,c=i==row?3:1;
   if(i==row)rect(10,y-7,236,28,5);
   text(18,y,i==0?"VOICE":i==1?"MUSIC":"SFX",c,2);
-  int step=i?11:3;
-  for(int j=0;j<(i?10:VOICE_STEPS);j++)
-   rect(88+j*step+(i?0:j/5*3),y,i?9:2,14,j<v[i]?(i==row||j>=15?3:2):4);
-  char num[4]={v[i]>=10?'0'+v[i]/10:' ','0'+v[i]%10,'0',0};
+  int n=i?v[i]*10:v[i];
+  for(int j=0;j<10;j++){
+   int x=88+j*11;
+   rect(x,y,10,14,4);
+   if(n>10*j)rect(x,y,n-10*j>10?10:n-10*j,14,i==row?3:2);
+  }
+  char num[4]={n==100?'1':' ',n>=10?'0'+(n==100?0:n/10):' ','0'+n%10,0};
   text(204,y,num,c,2);
  }
  rect(12,149,232,1,4);
@@ -81,7 +93,7 @@ __attribute__((section(".entry"))) void mixer(void){
  for(int i=0;i<768;i++)VRAM[12288+i]=i;
  *light=0;*blend=0;*bg=12<<8;*(volatile W*)0x4000010=0;
  U value[3];for(int j=0;j<3;j++)value[j]=LEVEL[j];
- int row=0,prev=255,initial=value[1];
+ int row=0,prev=255,delay=0,initial=value[1];
  draw(row,value);REG=0x10100;
  for(;;){
   frame();int k=KEYS,e=k&~prev;prev=k;
@@ -89,9 +101,12 @@ __attribute__((section(".entry"))) void mixer(void){
   if(e&1){for(int j=0;j<3;j++)LEVEL[j]=value[j];mix_save(1);break;}
   if(e&64)row=row?row-1:2;
   if(e&128)row=row==2?0:row+1;
-  if(e&16 && value[row]<(row?10:VOICE_STEPS))value[row]++;
-  if(e&32 && value[row])value[row]--;
-  if(e&240)draw(row,value);
+  int delta=adjust(k,e,&delay);
+  int next=value[row]+delta;
+  if(delta && next>=0 && next<=(row?10:100)){
+   value[row]=next;
+   draw(row,value);
+  }else if(e&192)draw(row,value);
  }
  while(KEYS&7)frame();
  frame();REG=0;
@@ -103,17 +118,20 @@ __attribute__((section(".entry"))) void mixer(void){
 __attribute__((section(".scale"))) int scale(int volume,int music){
  if(music)last_music=volume;
  if(!music && volume==256){
-  // DSE's response is roughly quadratic. The two voice tracks give us
-  // twice the amplitude, so 90 (127/sqrt(2)) preserves the old 150 level.
-  // The driver rounds low levels to silence. Use the first five audible
-  // steps, then follow the old curve up to 150. At the high end leave
-  // about 0.6 dB for overlapping music and effects.
-  static const U voice[]={
-    0,15,18,24,27,30,36,42,48,54,60,66,72,78,84,
-    90,93,96,98,101,103,105,108,110,112,114,116,118,120,122,123
+  // DSE amplitude is roughly quadratic. Compensate for PCM gain
+  // changing from 1.5 to 2 by scaling the old curve by sqrt(3/4).
+  // Above 75 use 123*sqrt(level/100), keeping the same peak driver level.
+  static const U voice[] __attribute__((section(".curve")))={
+    0,15,15,15,15,16,18,20,21,22,23,24,25,27,29,
+    31,33,35,37,39,42,44,46,48,50,52,54,56,58,60,
+    62,64,67,69,71,73,75,77,78,80,81,82,83,83,84,
+    85,86,87,88,89,89,90,91,91,92,94,94,95,96,96,
+    97,98,98,99,100,100,101,102,103,103,104,105,105,106,106,
+    107,107,108,109,109,110,111,111,112,113,113,114,115,115,116,
+    117,117,118,119,119,120,121,121,122,122,123,
   };
   int v=LEVEL[0];
-  if(v>VOICE_STEPS)v=VOICE_STEPS;
+  if(v>100)v=100;
   return voice[v];
  }
  if(volume<0 || volume>127)return volume;
@@ -121,22 +139,25 @@ __attribute__((section(".scale"))) int scale(int volume,int music){
 }
 
 // The original game saves the page flags as halfwords. The flowchart
-// occupies high bytes 0..468. Reserve 469..474 for MX, levels and checksum.
+// occupies high bytes 0..468. Reserve 469..474 for MX (legacy) or MY, levels and checksum.
 static void mix_save(int put){
  volatile H *p=(volatile H*)(LEVEL[3]?0x234cbc4:0x235183c)+469;
  U m[6];int occupied=0;
  for(int i=0;i<6;i++){m[i]=p[i]>>8;occupied|=m[i];}
- if(occupied && (m[0]!='M'||m[1]!='X'||m[2]>VOICE_STEPS||m[3]>10||m[4]>10||m[5]!=(201^m[2]^m[3]^m[4])))return;
+ if(occupied && (m[0]!='M'||(m[1]=='X'?m[2]>30:m[1]!='Y'||m[2]>100)||m[3]>10||m[4]>10||m[5]!=(201^m[2]^m[3]^m[4])))return;
  if(put){
   // The game stages a separate snapshot before opening the save dialog.
   volatile H *snapshot=p+0x4a40/2;
-  m[0]='M';m[1]='X';m[5]=201;
+  m[0]='M';m[1]='Y';m[5]=201;
   for(int i=0;i<3;i++){m[i+2]=LEVEL[i];m[5]^=LEVEL[i];}
   for(int i=0;i<6;i++){
    p[i]=(p[i]&255)|(m[i]<<8);
    snapshot[i]=(snapshot[i]&255)|(m[i]<<8);
   }
- }else if(occupied)for(int i=0;i<3;i++)LEVEL[i]=m[i+2];
+ }else if(occupied){
+  for(int i=0;i<3;i++)LEVEL[i]=m[i+2];
+  if(m[1]=='X')LEVEL[0]=(m[2]*5+1)/2;
+ }
 }
 // Place the hint in the spare part of the novel text layer. Skip other
 // layouts and remove only our own pixels on close.
